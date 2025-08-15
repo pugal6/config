@@ -1,0 +1,121 @@
+@import "mocha.css";
+
+* {
+    font-family: "Hack Nerd Font", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+window#waybar {
+    background-color: rgba(0, 0, 0, 0);
+    border-radius: 13px;
+    transition-property: background-color;
+    transition-duration: 0.5s;
+}
+
+button {
+    /* Use box-shadow instead of border so the text isn't offset */
+    box-shadow: inset 0 -3px transparent;
+    /* Avoid rounded borders under each button name */
+    border: none;
+    border-radius: 0;
+}
+
+/* Workspace hover effect fix */
+button:hover {
+    background: inherit;
+    box-shadow: inset 0 -3px #e7e5dd;
+}
+
+#workspaces button {
+padding: 0 5px;
+background-color: transparent;
+color: #e7e5dd; /* @text */
+}
+
+#workspaces button:hover {
+background: rgba(0, 0, 0, 0.2);
+}
+
+#workspaces button.focused {
+background-color: #97A69C; /* @lavender */
+box-shadow: inset 0 -3px #e7e5dd;
+}
+
+#workspaces button.urgent {
+background-color: #eb4d4b;
+}
+
+#mode {
+background-color: #64727d;
+box-shadow: inset 0 -3px #e7e5dd;
+}
+
+
+
+#clock,
+#battery,
+#cpu,
+#memory,
+#temperature,
+#network,
+#pulseaudio {
+padding: 0 10px;
+color: #e7e5dd; /* @text */
+border: 5px;
+}
+
+.modules-right,
+.modules-left,
+.modules-center {
+    background-color: #0a0a10; /* @base */
+    border-radius: 15px;
+}
+
+.modules-right {
+    padding: 0 10px;
+}
+
+.modules-left {
+    padding: 0 20px;
+}
+
+.modules-center {
+    padding: 0 10px;
+}
+
+#battery.charging,
+#battery.plugged {
+color: #E6C6A1; /* @sapphire */
+}
+
+@keyframes blink {
+    to {
+        color: #000000;
+    }
+}
+
+#battery.critical:not(.charging) {
+background-color: #f53c3c;
+color: #ffffff;
+animation-name: blink;
+animation-duration: 0.5s;
+animation-timing-function: steps(12);
+animation-iteration-count: infinite;
+animation-direction: alternate;
+}
+
+label:focus {
+    background-color: #000000;
+}
+
+#pulseaudio.muted {
+color: #e7e5dd; /* @text */
+}
+
+#custom-power {
+padding: 0 10px;
+color: #e7e5dd;
+}
+
+

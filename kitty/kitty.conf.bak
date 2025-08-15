@@ -1,0 +1,7 @@
+background_opacity 0.8
+font_family Roboto
+font_size 13
+background_opacity 0.5
+
+
+include ~/.cache/wal/colors-kitty.conf
